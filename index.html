@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرصة | Fursa - Ultra Glass AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070a14;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-bg-hover: rgba(255, 255, 255, 0.085);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-1: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #10b981;
+      --accent-warn: #f59e0b;
+      --accent-danger: #f43f5e;
+      --blur: blur(28px) saturate(180%);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.32);
+      --glass-bg-hover: rgba(255, 255, 255, 0.5);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 12px 35px rgba(31, 38, 135, 0.15);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* Animated Ambient Orbs */
+    .orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      animation: float 16s infinite alternate ease-in-out;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--accent-2); top: -80px; right: -60px; }
+    .orb-2 { width: 380px; height: 380px; background: var(--accent-1); bottom: -80px; left: -60px; animation-delay: -5s; }
+    .orb-3 { width: 300px; height: 300px; background: var(--accent-3); top: 45%; left: 38%; animation-delay: -9s; opacity: 0.35; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -45px) scale(1.12); }
+    }
+
+    /* Ultra Glass Utility */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 22px;
+    }
+
+    .glass-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px);
+      color: var(--accent-1);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+    }
+    .glass-icon svg { width: 20px; height: 20px; stroke-width: 1.8; }
+
+    /* Layout */
+    .app-container {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: calc(100vh - 40px);
+      position: sticky;
+      top: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .brand h1 { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: inherit;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    .nav-btn.active .glass-icon {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      backdrop-filter: blur(16px);
+    }
+    select option { background: #0f172a; color: #f8fafc; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+    .btn-primary {
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.75), rgba(168, 85, 247, 0.75));
+      backdrop-filter: blur(16px);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4); }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-ghost:hover { background: var(--glass-bg-hover); }
+
+    /* Main Content */
+    .main-content { display: flex; flex-direction: column; gap: 20px; }
+    .tab-panel { display: none; flex-direction: column; gap: 20px; animation: fadeIn 0.35s ease; }
+    .tab-panel.active { display: flex; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { padding: 24px; }
+    .card h2 { font-size: 1.35rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .muted { color: var(--text-muted); font-size: 0.92rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+    /* Energy Selector */
+    .energy-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .energy-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+    .energy-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--accent-1); box-shadow: 0 0 18px rgba(56, 189, 248, 0.25); }
+
+    /* AI Chat */
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--glass-border);
+    }
+    .msg {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+    }
+    .msg.user { align-self: flex-start; background: rgba(56, 189, 248, 0.22); }
+    .msg.ai { align-self: flex-end; background: rgba(168, 85, 247, 0.18); }
+    .chat-input-row { display: flex; gap: 10px; margin-top: 12px; }
+
+    /* Tasks */
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 10px;
+    }
+    .task-item.done span.task-title { text-decoration: line-through; opacity: 0.55; }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Timer */
+    .timer-display { font-size: 3rem; font-weight: 800; text-align: center; letter-spacing: 2px; margin: 10px 0; color: var(--accent-1); }
+
+    /* Decision Sliders */
+    .slider-row { margin-bottom: 14px; }
+    .slider-row label { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
+
+    /* Mobile */
+    @media (max-width: 860px) {
+      .app-container { grid-template-columns: 1fr; padding: 12px; }
+      .sidebar { height: auto; position: relative; top: 0; }
+      .nav-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+        </div>
+        <h1 data-i18n="appName">فرصة</h1>
+      </div>
+
+      <nav class="nav-list" style="display:flex; flex-direction:column; gap:8px;">
+        <button class="nav-btn active" onclick="switchTab('dashboard', this)">
+          <span class="glass-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span data-i18n="navDashboard">لوحة التحكم</span>
+        </button>
+
+        <button class="nav-btn" onclick="switchTab('ai', this)">
+          <span class="glass-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span data-i18n="navAI">مستشار AI الذكي</span>
+        </button>
+
+        <button class="nav-btn" onclick="switchTab('lab', this)">
+          <span class="glass-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span>
+          <span data-i18n="navLab">مختبر الفرص العكسي</span>
+        </button>
+
+        <button class="nav-btn" onclick="switchTab('tasks', this)">
+          <span class="glass-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span data-i18n="navTasks">منظم المهام</span>
+        </button>
+
+        <button class="nav-btn" onclick="switchTab('decision', this)">
+          <span class="glass-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+          <span data-i18n="navDecision">مصفوفة القرار</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <label class="muted" data-i18n="langLabel">اللغة (12 لغة)</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="ar">العربية (Arabic)</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="tr">Türkçe</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文 (Chinese)</option>
+          <option value="ja">日本語 (Japanese)</option>
+          <option value="ko">한국어 (Korean)</option>
+        </select>
+
+        <button class="btn-ghost" onclick="toggleTheme()" data-i18n="toggleTheme">تبديل الوضع الليلي / النهاري</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+      <!-- Dashboard -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="card glass">
+          <h2 data-i18n="dashTitle">مرحباً بك في مساحة فرصك</h2>
+          <p class="muted" data-i18n="dashSubtitle">اختر مستوى طاقتك الآن لنرشح لك أنسب خطوة فوراً.</p>
+          <div class="energy-btns">
+            <button class="energy-btn" onclick="setEnergy('low', this)" data-i18n="energyLow">طاقة منخفضة</button>
+            <button class="energy-btn active" onclick="setEnergy('mid', this)" data-i18n="energyMid">طاقة متوسطة</button>
+            <button class="energy-btn" onclick="setEnergy('high', this)" data-i18n="energyHigh">طاقة عالية</button>
+          </div>
+          <div id="energySuggestion" style="margin-top:16px; padding:14px; border-radius:14px; background:rgba(255,255,255,0.05); border:1px solid var(--glass-border);"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card glass">
+            <div class="muted" data-i18n="statTasks">المهام المنجزة</div>
+            <div id="statDone" style="font-size:2rem; font-weight:800; color:var(--accent-3);">0</div>
+          </div>
+          <div class="card glass">
+            <div class="muted" data-i18n="statPending">مهام قيد التنفيذ</div>
+            <div id="statPending" style="font-size:2rem; font-weight:800; color:var(--accent-1);">0</div>
+          </div>
+          <div class="card glass">
+            <div class="muted" data-i18n="statOpps">الفرص المستخرجة</div>
+            <div id="statOpps" style="font-size:2rem; font-weight:800; color:var(--accent-2);">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Advisor -->
+      <section id="tab-ai" class="tab-panel">
+        <div class="card glass">
+          <h2 data-i18n="aiTitle">مستشار فرصة الذكي (AI)</h2>
+          <p class="muted" data-i18n="aiSubtitle">اكتب مشاعرك أو مشكلتك وسأقوم بتحليل حالتك وتقديم دعم عملي وخطة خطوة بخطوة.</p>
+
+          <div class="chat-box" id="chatBox" style="margin-top:14px;">
+            <div class="msg ai">أهلاً بك! أنا مستشارك الذكي في تطبيق فرصة. كيف تشعر اليوم وما هي المشكلة التي تشغل بالك؟</div>
+          </div>
+
+          <div class="chat-input-row">
+            <input type="text" id="aiInput" placeholder="اكتب هنا مشاعرك أو المشكلة التي تواجهك..." onkeydown="if(event.key==='Enter') sendAIMessage()">
+            <button class="btn-primary" onclick="sendAIMessage()" data-i18n="sendBtn">إرسال</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reverse Opportunity Lab -->
+      <section id="tab-lab" class="tab-panel">
+        <div class="card glass">
+          <h2 data-i18n="labTitle">مختبر الفرص العكسي</h2>
+          <p class="muted" data-i18n="labSubtitle">حوّل أي مشكلة تواجهك إلى فرصة ذهبية و3 خطوات فورية قابلة للتنفيذ.</p>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <textarea id="problemInput" rows="3" placeholder="صف مشكلتك بالتفصيل..."></textarea>
+            <button class="btn-primary" onclick="convertProblem()" data-i18n="analyzeBtn">حوّل المشكلة إلى فرصة</button>
+          </div>
+          <div id="labResult" style="margin-top:18px;"></div>
+        </div>
+      </section>
+
+      <!-- Tasks + Pomodoro -->
+      <section id="tab-tasks" class="tab-panel">
+        <div class="grid-2">
+          <div class="card glass">
+            <h2 data-i18n="tasksTitle">قائمة المهام الذكية</h2>
+            <div style="display:flex; gap:10px; margin:12px 0; flex-wrap:wrap;">
+              <input type="text" id="taskInput" placeholder="مهمة جديدة..." style="flex:1; min-width:160px;">
+              <select id="taskEnergy" style="width:auto;">
+                <option value="low">طاقة منخفضة</option>
+                <option value="mid" selected>طاقة متوسطة</option>
+                <option value="high">طاقة عالية</option>
+              </select>
+              <button class="btn-primary" onclick="addTask()" data-i18n="addBtn">إضافة</button>
+            </div>
+            <div id="taskList"></div>
+          </div>
+
+          <div class="card glass" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <h2 data-i18n="timerTitle">مؤقت التركيز (بومودورو)</h2>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-primary" onclick="toggleTimer()" id="timerToggleBtn">تشغيل</button>
+              <button class="btn-ghost" onclick="resetTimer()">إعادة ضبط</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Decision Matrix -->
+      <section id="tab-decision" class="tab-panel">
+        <div class="card glass">
+          <h2 data-i18n="decTitle">مصفوفة القرار (البوصلة)</h2>
+          <p class="muted" data-i18n="decSubtitle">قارن بين خيارين باستخدام الأشرطة التفاعلية لمعرفة الخيار الأنسب رقمياً.</p>
+          <div class="grid-2" style="margin-top:16px;">
+            <div>
+              <input type="text" id="optAName" value="الخيار الأول" style="margin-bottom:12px; font-weight:700;">
+              <div class="slider-row"><label><span>الأثر الإيجابي</span><span id="a1v">7</span></label><input type="range" min="1" max="10" value="7" id="a1" oninput="calcDecision()"></div>
+              <div class="slider-row"><label><span>سهولة التنفيذ</span><span id="a2v">5</span></label><input type="range" min="1" max="10" value="5" id="a2" oninput="calcDecision()"></div>
+              <div class="slider-row"><label><span>التوافق مع أهدافك</span><span id="a3v">8</span></label><input type="range" min="1" max="10" value="8" id="a3" oninput="calcDecision()"></div>
+            </div>
+            <div>
+              <input type="text" id="optBName" value="الخيار الثاني" style="margin-bottom:12px; font-weight:700;">
+              <div class="slider-row"><label><span>الأثر الإيجابي</span><span id="b1v">6</span></label><input type="range" min="1" max="10" value="6" id="b1" oninput="calcDecision()"></div>
+              <div class="slider-row"><label><span>سهولة التنفيذ</span><span id="b2v">8</span></label><input type="range" min="1" max="10" value="8" id="b2" oninput="calcDecision()"></div>
+              <div class="slider-row"><label><span>التوافق مع أهدافك</span><span id="b3v">6</span></label><input type="range" min="1" max="10" value="6" id="b3" oninput="calcDecision()"></div>
+            </div>
+          </div>
+          <div id="decisionWinner" style="margin-top:18px; padding:16px; border-radius:16px; background:rgba(16, 185, 129, 0.16); border:1px solid var(--accent-3); text-align:center; font-weight:700; font-size:1.1rem;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const i18n = {
+      ar: { dir: 'rtl', appName: 'فرصة', navDashboard: 'لوحة التحكم', navAI: 'مستشار AI الذكي', navLab: 'مختبر الفرص العكسي', navTasks: 'منظم المهام', navDecision: 'مصفوفة القرار', langLabel: 'اللغة (12 لغة)', toggleTheme: 'تبديل الوضع الليلي / النهاري', dashTitle: 'مرحباً بك في مساحة فرصك', dashSubtitle: 'اختر مستوى طاقتك الآن لنرشح لك أنسب خطوة فوراً.', energyLow: 'طاقة منخفضة', energyMid: 'طاقة متوسطة', energyHigh: 'طاقة عالية', statTasks: 'المهام المنجزة', statPending: 'مهام قيد التنفيذ', statOpps: 'الفرص المستخرجة'
